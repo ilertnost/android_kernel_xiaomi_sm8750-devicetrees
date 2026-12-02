@@ -13,6 +13,14 @@
 	compatible = "qcom,csiphy-v2.3.0-o3", "qcom,csiphy";
 };
 
+/*
+ * The stock camera userspace signals synx fences core to core from the
+ * OFE firmware on ICP1 as well, not only from ICP0.
+ */
+&icp1 {
+	synx_signaling_en;
+};
+
 &L4M {
 	regulator-min-microvolt = <1800000>;
 	regulator-max-microvolt = <1800000>;
