@@ -21,6 +21,22 @@
 	synx_signaling_en;
 };
 
+/*
+ * With the CICP.FW.8.0-00002 ICP firmware, every IPE frame processed at
+ * the 332.5 MHz LOWSVSD1 level makes ICP0 report "DMI_STATUS polling
+ * timed out" (two to three per frame), while none are reported from
+ * 475 MHz up. Start the IPE clock plan at LOWSVS.
+ */
+&cam_ipe0 {
+	clock-rates =
+		<0 0 0 475000000 0 0 0>,
+		<0 0 0 575000000 0 0 0>,
+		<0 0 0 675000000 0 0 0>,
+		<0 0 0 825000000 0 0 0>,
+		<0 0 0 825000000 0 0 0>;
+	clock-cntl-level = "lowsvs", "svs", "svs_l1", "nominal", "turbo";
+};
+
 &L4M {
 	regulator-min-microvolt = <1800000>;
 	regulator-max-microvolt = <1800000>;
